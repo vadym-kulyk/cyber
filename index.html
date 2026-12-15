@@ -176,6 +176,7 @@ body.fly .labels,body.fly #leaders{opacity:0}
 #subt.dir #sname{font-size:clamp(22px,2.2vw,34px);margin-bottom:6px}
 #big .bs{display:block;margin-top:.7em;font:700 clamp(17px,1.6vw,26px)/1.35 Manrope,system-ui,sans-serif;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8)}
 #big.num .bs{color:#fff}
+#big .mk{display:table;margin:0 auto .45em;padding:.2em .7em;border-radius:999px;background:var(--lime);color:#12101a;font:800 clamp(22px,2.6vw,40px)/1.15 Unbounded,system-ui,sans-serif;text-transform:uppercase;text-shadow:none;letter-spacing:.02em}
 #big .bsrc{display:block;margin-top:1em;font:500 13px Manrope,system-ui,sans-serif;color:#c9c2d8}
 .lbl.co.fz .tg{display:none}
 .lbl.co.fz .dot{display:block;left:-9px;top:-9px;width:18px;height:18px;animation:fzp 1.6s ease-out infinite}
@@ -190,7 +191,7 @@ body.fly .labels,body.fly #leaders{opacity:0}
 #illc{display:block;width:100%;height:100%}
 @media(max-width:700px){
   #subt{bottom:20vh}#sname{font-size:13px}#subt.dir #sname{font-size:21px}#big .bs{font-size:16px}
-  #big.withill{padding-top:36vh}#big.withill p{font-size:26px}#big.withill.num p{font-size:72px}#big.xl p{font-size:42px}
+  #big.withill,#big.withill.illxl{padding-top:calc(130px + min(84vw,360px)*.5625 + 28px);padding-bottom:13vh;align-content:start}#big.withill p{font-size:24px}#big.withill.num p{font-size:56px}#big.withill .bsrc{display:none}#big .mk{font-size:20px}#big.xl p{font-size:42px}
   #ill,#ill.left,#ill.top{right:auto;left:50%;top:130px;width:min(84vw,360px);aspect-ratio:16/9;transform:translateX(-50%) scale(.96);padding:6px}
   #ill.on{transform:translateX(-50%)}
 }
@@ -1554,9 +1555,9 @@ const CH = [
     {big:'Такої школи ще <em>немає</em>', bc:'sm', ill:'blueprint', t:'Підглянути ніде — тому ми спираємося на тих, хто формує майбутнє', h:6},
     {big:'Наші <em>орієнтири</em>', bc:'sm', ill:'sources', t:'Світовий економічний форум, дослідники, економісти, психологи, футурологи й техногіганти', h:6.5}]},
   {id:'vision', nav:'Нова школа', space:'world', kick:'Наша відповідь', ttl:'Школа нового формату', cam:'bridgeSide', beats:[
-    {big:'Школа <em>нового формату</em>', bc:'sm', ill:'newschool', h:5.5},
-    {big:'Цінності «Мідгарду» + <em>місток у майбутнє</em>', bc:'sm', ill:'bridge', h:5.5},
-    {big:'Шлях у <em>професії майбутнього</em>', bc:'sm', t:'Наша мета', ill:'doors', illxl:true, h:13},
+    {big:'Школа <em>нового формату</em>', bc:'sm', ill:'newschool', h:6.5},
+    {big:'Цінності «Мідгарду» + <em>місток у майбутнє</em>', bc:'sm', h:4},
+    {big:'<span class="mk">Наша мета</span>Шлях у <em>професії майбутнього</em>', bc:'sm', ill:'doors', illxl:true, h:13},
     {big:'Таланти з усієї <em>України</em>', bc:'sm', t:'створюють технології, живуть разом і відповідають за себе', ill:'uamap', h:6}]},
   {id:'campus', nav:'Кампус', space:'world', kick:'Cyber Midgard', ttl:'Ірпінь · 18 км від Києва',
    photos:[['img/irpin-facade.jpg', 'Реальний фасад будівлі Конференц Холл в Ірпені серед соснового лісу', 'Фасад сьогодні']], cam:'campusFront', beats:[
@@ -1707,7 +1708,7 @@ function setBeat(k, fly = true){
     $('#sname').textContent = sub ? b.n || '' : ''; $('#line').textContent = sub ? b.t || '' : '';
     S.classList.toggle('none', !sub); S.classList.toggle('dir', !!b.ill); S.classList.remove('sw');
     $('#bigt').innerHTML = b.big ? b.big + (b.t ? `<span class="bs">${esc(b.t)}</span>` : '') + (c.src ? `<span class="bsrc">${esc(c.src)}</span>` : '') : ''; B.className = b.big ? 'on ' + (b.bc || '') : '';
-    IL.kind = b.ill || null; $('#ill').classList.toggle('on', !!b.ill); $('#ill').classList.toggle('top', !!(b.ill && b.big)); $('#ill').classList.toggle('xl', !!b.illxl); B.classList.toggle('illxl', !!b.illxl); B.classList.toggle('withill', !!(b.ill && b.big)); $('#ill').classList.toggle('left', c.id === 'skills');
+    IL.kind = b.ill || null; IL.t0 = null; $('#ill').classList.toggle('on', !!b.ill); $('#ill').classList.toggle('top', !!(b.ill && b.big)); $('#ill').classList.toggle('xl', !!b.illxl); B.classList.toggle('illxl', !!b.illxl); B.classList.toggle('withill', !!(b.ill && b.big)); $('#ill').classList.toggle('left', c.id === 'skills');
   }, reduce ? 0 : 260);
   // підписи: загальний план — усі підписи розділу, наближення — лише один
   const vis = b.f ? labels.filter(L => L.key === b.f) : (b.big || b.nolab) ? [] : c.id === 'skills' ? skillLabels : c.all ? labels.filter(L => c.all.includes(L.key)) : labels.filter(L => L.ids.includes(c.id) && L.el.classList.contains('big'));
@@ -1975,21 +1976,19 @@ const ILL = {
     if (u > .4 + 5*1.3){ const a = sm3((u - 7.3)*2); g.globalAlpha = a; g.fillStyle = cP; g.beginPath(); g.moveTo(bx - bw/2 - W*.02, y - fh*5); g.lineTo(bx, y - fh*5 - H*.12); g.lineTo(bx + bw/2 + W*.02, y - fh*5); g.fill(); g.globalAlpha = 1;
       chip(g, bx, y - fh*5 - H*.2, 'CYBER MIDGARD', cY, a, Math.round(H*.04)); }
   },
-  doors(g, W, H, T){   // портал у майбутнє: з нього вилітають професії, учень іде назустріч
+  doors(g, W, H, T){   // дорога до міста майбутнього: з горизонту вилітають професії, учень іде назустріч
     g.fillStyle = '#100b20'; g.fillRect(0, 0, W, H);
-    const cx = W*.5, py = H*.42, pw = W*.17, ph = H*.33, cyc = 13, u = fr(T/cyc)*cyc;
-    // підлога з перспективною сіткою до порталу
-    g.strokeStyle = 'rgba(153,204,0,.28)'; g.lineWidth = 1;
-    for (let i = -8; i <= 8; i++){ g.beginPath(); g.moveTo(cx + i*pw*.12, py + ph); g.lineTo(cx + i*W*.12, H); g.stroke(); }
-    for (let j = 0; j < 7; j++){ const t = fr(j/7 + T*.15), yy = py + ph + (H - py - ph)*t*t; g.globalAlpha = t; g.beginPath(); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke(); } g.globalAlpha = 1;
-    // сяйво й портал
-    const halo = g.createRadialGradient(cx, py, 0, cx, py, W*.45); halo.addColorStop(0, 'rgba(153,204,0,.55)'); halo.addColorStop(.4, 'rgba(157,107,219,.25)'); halo.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = halo; g.fillRect(0, 0, W, H);
-    const arch = () => { g.beginPath(); g.moveTo(cx - pw, py + ph); g.lineTo(cx - pw, py - ph*.35); g.ellipse(cx, py - ph*.35, pw, ph*.65, 0, Math.PI, 0); g.lineTo(cx + pw, py + ph); g.closePath(); };
-    g.save(); arch(); g.clip(); const inn = g.createRadialGradient(cx, py, 0, cx, py, ph*1.2); inn.addColorStop(0, '#ffffff'); inn.addColorStop(.25, '#e9ffb0'); inn.addColorStop(.6, '#99cc00'); inn.addColorStop(1, '#3a2a70'); g.fillStyle = inn; g.fillRect(0, 0, W, H);
-    for (let i = 0; i < 26; i++){ const a = i*2.4, rr = fr(T*.5 + i*.13)*ph*1.2; g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.arc(cx + Math.cos(a)*rr, py + Math.sin(a)*rr*.9, 1.5 + (i % 3), 0, 7); g.fill(); } g.restore();
-    g.save(); g.shadowColor = cL; g.shadowBlur = 25; g.strokeStyle = cL; g.lineWidth = 4; arch(); g.stroke(); g.restore();
-    g.strokeStyle = 'rgba(247,201,21,.8)'; g.lineWidth = 2; g.setLineDash([10, 12]); g.lineDashOffset = -T*40; g.beginPath(); g.ellipse(cx, py - ph*.35, pw*1.12, ph*.75, 0, Math.PI, 0); g.stroke(); g.setLineDash([]);
-    // професії вилітають з порталу й стають обабіч
+    const cx = W*.5, py = H*.42, cyc = 13, u = fr(T/cyc)*cyc;
+    // дорога до міста майбутнього на горизонті
+    g.fillStyle = '#1a1230'; g.fillRect(0, py, W, H - py);
+    g.fillStyle = '#231a40'; g.beginPath(); g.moveTo(cx - W*.02, py); g.lineTo(cx + W*.02, py); g.lineTo(cx + W*.36, H); g.lineTo(cx - W*.36, H); g.closePath(); g.fill();
+    g.strokeStyle = cL; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - W*.02, py); g.lineTo(cx - W*.36, H); g.moveTo(cx + W*.02, py); g.lineTo(cx + W*.36, H); g.stroke();
+    for (let j = 0; j < 8; j++){ const t = fr(j/8 - T*.12), t2 = Math.min(1, t + .05), y1 = py + (H - py)*t*t, y2 = py + (H - py)*t2*t2; g.fillStyle = `rgba(247,201,21,${.25 + .75*t})`; g.beginPath(); g.moveTo(cx - 1 - 4*t, y1); g.lineTo(cx + 1 + 4*t, y1); g.lineTo(cx + 1 + 4*t2, y2); g.lineTo(cx - 1 - 4*t2, y2); g.fill(); }
+    const TW = [[-.17, .1], [-.135, .2], [-.1, .14], [-.065, .27], [-.03, .19], [.005, .33], [.04, .22], [.075, .28], [.11, .15], [.145, .21], [.18, .11]];
+    TW.forEach(([dx, hh], i) => { const x = cx + dx*W, w = W*.032, h = H*hh; g.fillStyle = i % 2 ? '#2e2250' : '#3a2a66'; g.fillRect(x, py - h, w, h); g.strokeStyle = [cL, cP, cY][i % 3]; g.lineWidth = 1.5; g.strokeRect(x + .75, py - h + .75, w - 1.5, h - 1.5);
+      for (let r = 0; r < h/(H*.035) - 1; r++) for (let q = 0; q < 2; q++) if (fr(Math.sin(i*31 + r*7 + q*3)*99 + Math.floor(T*.7 + i)*.37) > .45){ g.fillStyle = r % 3 ? cY : cL; g.fillRect(x + w*(.2 + q*.42), py - h + H*.02 + r*H*.035, w*.2, H*.014); } });
+    g.strokeStyle = 'rgba(153,204,0,.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, py); g.lineTo(W, py); g.stroke();
+    // професії вилітають з міста майбутнього й стають обабіч
     const P = [['🤖', 'AI-інженер', cL], ['🔐', 'Кіберзахисник', cP], ['🎮', 'Геймдизайнер', cY], ['🔧', 'Робототехнік', cI], ['🚀', 'Засновник', cL], ['🎬', 'Медіа-продюсер', cP]];
     P.forEach(([ic, t, c], i) => { const k = sm3((u - .8 - i*1.5)/1.1); if (k <= 0) return; const side = i % 2 ? 1 : -1, row = Math.floor(i/2);
       const tx = cx + side*W*.335, ty = H*(.15 + row*.25), x = cx + (tx - cx)*k, y = py + (ty - py)*k, sc = .3 + .7*k, w = W*.32*sc, h = H*.19*sc;
@@ -2228,7 +2227,7 @@ const ILL = {
       if (i === 0){ for (let a = 0; a < 3; a++){ g.beginPath(); g.arc(x - r*.25 + a*r*.25, y - r*.1 + (a % 2)*r*.2, r*.22, 0, 7); g.stroke(); } }
       else if (i === 1){ g.beginPath(); g.arc(x, y - r*.15, r*.35, 0, 7); g.stroke(); g.fillRect(x - r*.15, y + r*.25, r*.3, r*.2); }
       else { fig(g, x - r*.3, y + r*.35, r*.7, on ? '#12101a' : c, false); fig(g, x + r*.3, y + r*.35, r*.7, on ? '#12101a' : c, false); }
-      g.fillStyle = on ? c : '#a99fc0'; g.font = `800 ${Math.round(H*.065)}px Unbounded, sans-serif`; g.textAlign = 'center'; g.fillText(t, x, H*.88);
+      g.fillStyle = on ? c : '#a99fc0'; let fs = Math.round(H*.065); g.font = `800 ${fs}px Unbounded, sans-serif`; while (fs > 8 && g.measureText(t).width > W*.28){ fs--; g.font = `800 ${fs}px Unbounded, sans-serif`; } g.textAlign = 'center'; g.fillText(t, x, H*.88);
     });
   },
   blueprint(g, W, H, T){   // креслення нової школи промальовується
@@ -2535,7 +2534,8 @@ function drawIll(T){
   const bg = g.createRadialGradient(W*.5, H*.45, 0, W*.5, H*.45, Math.max(W, H)*.7); bg.addColorStop(0, 'rgba(157,107,219,.32)'); bg.addColorStop(.6, 'rgba(60,40,110,.18)'); bg.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
   g.fillStyle = 'rgba(153,204,0,.08)'; for (let i = 0; i < 14; i++){ const u = fr(T*.05 + i*.137); g.beginPath(); g.arc(W*fr(i*.618), H*(1 - u), 2 + i % 3, 0, 7); g.fill(); }
-  ILL[IL.kind](g, W, H, T);
+  if (IL.t0 == null) IL.t0 = T;
+  ILL[IL.kind](g, W, H, T - IL.t0);
 }
 /* ---------- state & transitions ---------- */
 let cur = -1, space = 'world', busy = false, thinBridge = false;
